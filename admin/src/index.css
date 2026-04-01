@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Inter';
+  src: url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  @apply bg-primary text-white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-bg-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-accent-gold/20 rounded-full hover:bg-accent-gold/40;
+}
+
+/* Redesign React Quill to match our premium dark theme */
+.quill-editor .ql-toolbar {
+  @apply border-white/10 bg-white/5 rounded-t-xl py-4 px-6;
+}
+
+.quill-editor .ql-container {
+  @apply border-white/10 text-white min-h-[200px];
+  font-family: 'Inter', sans-serif !important;
+}
+
+.quill-editor .ql-editor {
+  @apply px-6 py-4 text-sm leading-relaxed;
+}
+
+.quill-editor .ql-editor.ql-blank::before {
+  @apply text-white/20 italic;
+}
+
+.quill-editor .ql-stroke {
+  @apply stroke-white/40;
+}
+
+.quill-editor .ql-fill {
+  @apply fill-white/40;
+}
+
+.quill-editor .ql-picker {
+  @apply text-white/60;
+}
+
+.quill-editor .ql-picker-options {
+  @apply bg-bg-dark border border-white/10 rounded-xl shadow-2xl;
+}
+
+.quill-editor .ql-active .ql-stroke, 
+.quill-editor .ql-active .ql-fill,
+.quill-editor .ql-picker-label.ql-active .ql-stroke,
+.quill-editor .ql-picker-label:hover .ql-stroke {
+  @apply !stroke-accent-gold !fill-accent-gold;
+}
+
+.quill-editor .ql-editor h1, .quill-editor .ql-editor h2 {
+  @apply font-black italic uppercase tracking-tighter mb-4 text-accent-gold;
+}
+
+.quill-editor .ql-editor a {
+  @apply text-accent-gold underline decoration-accent-gold/30 hover:decoration-accent-gold transition-all font-bold;
+}
